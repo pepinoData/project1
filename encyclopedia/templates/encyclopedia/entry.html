@@ -1,0 +1,18 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+   {{ t }} by Encyclopedia
+{% endblock %}
+
+{% block body %}
+   
+    <div>{{ entry|safe }}</div>
+    
+    <p>
+    <form method="POST" action=/edit/{{ t }}>
+    {% csrf_token %}
+    <input type="hidden" name="title" value={{ t }}>
+    <button type="submit">Edit</button>
+    </p>
+   
+{% endblock %}
